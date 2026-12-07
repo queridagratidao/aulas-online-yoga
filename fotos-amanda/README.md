@@ -20,3 +20,7 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | 2026-selfie-cardiga-rosa-parede-tijolos.jpg | Rosto sereno, cardigã rosa e blusa de renda, tijolos | Capas reflexivas, alternativa para 07/12 |
 | praia-costas-namaste-reverso-por-do-sol.jpg | De costas na pedra, namastê reverso, mar e pôr do sol | Posts de verão, leveza, Ano Novo (evitar em post impulsionado: biquíni pode limitar o anúncio no Meta) |
 | selfie-piscina-biquini-preto.jpg | Selfie sorrindo na piscina | Posts leves de verão, férias (evitar em post impulsionado) |
+| 2026-oculos-gatinho-blusa-preta-escritorio.jpg | Óculos gatinho, braços na mesa, escritório | Posts sobre rotina de trabalho, "sem tempo", desculpas |
+| 2026-selfie-cardiga-rosa-tijolos-frontal.jpg | Cardigã rosa, olhar direto, tijolos (rosto centralizado) | Capas reflexivas |
+| 2026-selfie-cardiga-rosa-tijolos-cabeca-inclinada.jpg | Cardigã rosa, cabeça inclinada, leve sorriso, tijolos | Capas acolhedoras, CTA de aula |
+| 2026-selfie-regata-renda-parede-rosa.jpg | Regata de renda, olhar firme, parede rosa | Capas de aula ao vivo, posts diretos |
