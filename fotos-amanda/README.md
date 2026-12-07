@@ -25,3 +25,8 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | 2026-selfie-cardiga-rosa-tijolos-cabeca-inclinada.jpg | Cardigã rosa, cabeça inclinada, leve sorriso, tijolos | Capas acolhedoras, CTA de aula |
 | 2026-selfie-regata-renda-parede-rosa.jpg | Regata de renda, olhar firme, parede rosa | Capas de aula ao vivo, posts diretos |
 | 2026-selfie-regata-renda-parede-rosa-porta.jpg | Regata de renda, olhar direto, parede rosa e porta de madeira | Capas de aula ao vivo, posts diretos |
+| 2026-oculos-casaco-oncinha-bracos-cruzados.jpg | Óculos, braços cruzados, olhar desconfiado | Posts "verdade na cara", desculpas, humor |
+| 2026-oculos-casaco-oncinha-mao-no-queixo-sorrindo.jpg | Óculos, mão no queixo, sorriso com luz do sol | Capas acolhedoras, CTA, boas-vindas |
+| academia-espelho-conjunto-rosa-1.jpg | Selfie no espelho da academia, conjunto rosa | Posts sobre disciplina (Tapas), yoga e musculação juntos (evitar em post impulsionado) |
+| academia-espelho-conjunto-rosa-2.jpg | Mesma cena, mão na cintura | Idem |
+| cachorro-sentado-olhando-tapetinho.jpg | Cachorro dela sentado olhando para o tapetinho rosa | Memes de cachorro (bichinho real dela), "meu cachorro me esperando praticar" |
