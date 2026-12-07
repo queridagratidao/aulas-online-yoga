@@ -17,3 +17,6 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | meditando-deck-cachoeira.jpg | Meditando no deck do rio | Capas (usada em 14/12/2026) |
 | parede-rosa-maos-em-prece-sorrindo.jpg | Mãos em prece, sorrindo, parede rosa | Boas-vindas, aula ao vivo |
 | alongamento-deck-madeira.jpg | Alongamento no deck de madeira (foto antiga, quadrada) | Capas (usada em 22/12/2026) |
+| 2026-selfie-cardiga-rosa-parede-tijolos.jpg | Rosto sereno, cardigã rosa e blusa de renda, tijolos | Capas reflexivas, alternativa para 07/12 |
+| praia-costas-namaste-reverso-por-do-sol.jpg | De costas na pedra, namastê reverso, mar e pôr do sol | Posts de verão, leveza, Ano Novo (evitar em post impulsionado: biquíni pode limitar o anúncio no Meta) |
+| selfie-piscina-biquini-preto.jpg | Selfie sorrindo na piscina | Posts leves de verão, férias (evitar em post impulsionado) |
