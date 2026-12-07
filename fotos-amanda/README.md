@@ -24,3 +24,4 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | 2026-selfie-cardiga-rosa-tijolos-frontal.jpg | Cardigã rosa, olhar direto, tijolos (rosto centralizado) | Capas reflexivas |
 | 2026-selfie-cardiga-rosa-tijolos-cabeca-inclinada.jpg | Cardigã rosa, cabeça inclinada, leve sorriso, tijolos | Capas acolhedoras, CTA de aula |
 | 2026-selfie-regata-renda-parede-rosa.jpg | Regata de renda, olhar firme, parede rosa | Capas de aula ao vivo, posts diretos |
+| 2026-selfie-regata-renda-parede-rosa-porta.jpg | Regata de renda, olhar direto, parede rosa e porta de madeira | Capas de aula ao vivo, posts diretos |
