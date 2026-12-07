@@ -1,0 +1,19 @@
+# Banco de fotos da Amanda (Querida Gratidão)
+
+Fotos reais para capas e posts do Instagram. Use de preferência estas antes de imagens geradas com IA.
+
+| Arquivo | Como é | Bom para |
+| --- | --- | --- |
+| 2026-pensativa-parede-tijolos-camisa-xadrez.jpg | Mão na cabeça, olhar sério, parede de tijolos | Capas reflexivas (usada em 07/12/2026) |
+| 2026-moletom-engenharia-bioquimica-tijolos.jpg | Rosto sério, moletom vinho, tijolos | Capas reflexivas, posts sobre a sua trajetória |
+| 2026-selfie-cardiga-bege-fundo-escuro.jpg | Rosto sereno, cardigã bege, fundo escuro | Capas reflexivas, tom calmo |
+| 2026-selfie-blusa-renda-parede-rosa.jpg | Rosto sereno, parede rosa da sala de aula | Capas de aula ao vivo, apresentação |
+| 2026-oculos-casaco-oncinha-sala-de-aula.jpg | Óculos, olhar firme, sala de aula ao fundo | Posts "verdade na cara", desculpas, humor |
+| 2026-selfie-blusa-snoopy-sorrindo.jpg | Sorrindo, blusa vermelha, tapetinhos na prateleira | Posts leves e divertidos |
+| 2026-selfie-camiseta-preta-descontraida.jpg | Biquinho, descontraída | Memes, posts engraçados |
+| 2026-antes-da-aula-ao-vivo-meet.jpg | Tela do Meet antes da aula, tapetinho e TV ao fundo | Bastidores, aula ao vivo |
+| 2026-gato-preto-na-cama.jpg | Gato preto real | Memes de gatinho (bichinho real dela) |
+| arvore-maos-em-prece-fundo-claro.jpg | Postura da árvore, fundo claro | Capas de yoga, Acessível Yoga |
+| meditando-deck-cachoeira.jpg | Meditando no deck do rio | Capas (usada em 14/12/2026) |
+| parede-rosa-maos-em-prece-sorrindo.jpg | Mãos em prece, sorrindo, parede rosa | Boas-vindas, aula ao vivo |
+| alongamento-deck-madeira.jpg | Alongamento no deck de madeira (foto antiga, quadrada) | Capas (usada em 22/12/2026) |
