@@ -103,7 +103,7 @@ const TEMPOS=[
 // tempo livre -> tempo de prática (sempre com folga de pelo menos 15 min, exceto até 15)
 const PRATICA={0:0,15:5,30:15,45:25,60:30,90:50};
 
-const S={step:0,nome:'',exp:'',obj:[],periodo:'',rotina:'',ntipos:2,tipos:[],semanas:{}};
+const S={step:0,nome:'',exp:'',obj:[],med:'',periodo:'',rotina:'',ntipos:2,tipos:[],semanas:{}};
 // tipos: [{dias:[0..6 tempos]}], semanas: {1:'A',2:'B',...}
 
 function $(id){return document.getElementById(id)}
@@ -111,7 +111,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function letra(i){return 'ABC'[i]}
 
 function steps(){
-  const st=['intro','nome','exp','obj','periodo','rotina'];
+  const st=['intro','nome','exp','obj','med','periodo','rotina'];
   if(S.rotina==='varia'){st.push('ntipos');for(let i=0;i<S.ntipos;i++)st.push('dias'+i);st.push('mes')}
   else st.push('dias0');
   st.push('plano');
@@ -150,6 +150,12 @@ function render(){
     ${opt('obj','dores','Aliviar dores e tensões no corpo','',1)}
     ${opt('obj','foco','Ter mais foco e autoconhecimento','',1)}
     </div>${navHtml(S.obj.length>0)}</div>`;
+  }else if(k==='med'){
+    h=`<div class="card"><h2>Como é meditar para você hoje?</h2><p class="sub">Assim sugerimos meditações do tamanho certo para você.</p><div class="opts">
+    ${opt('med','dificil','Tenho dificuldade','Minha mente não para, fico ansiosa ou inquieta')}
+    ${opt('med','medio','Consigo, com algum esforço','')}
+    ${opt('med','facil','Tenho facilidade','Consigo ficar em silêncio e relaxar')}
+    </div>${navHtml(!!S.med)}</div>`;
   }else if(k==='periodo'){
     h=`<div class="card"><h2>Em que período você costuma ter tempo para praticar?</h2><p class="sub">Isso muda a ordem das aulas: de manhã, começamos despertando; à noite, terminamos relaxando.</p><div class="opts">
     ${opt('periodo','manha','De manhã')}
@@ -233,11 +239,26 @@ function diaPlano(min,idx){
   }else{
     it=alt?[{m:'cl',min:45,txt:'uma aula de 40 a 50 minutos'}]:[{m:'cl',min:30,txt:'uma aula de cerca de 30 minutos'},{m:'pr',min:5},{m:'yn',min:10}];
   }
+  if(S.med==='dificil')it=it.map(x=>x.m==='yn'&&x.min>5?{m:'yn',min:5}:x);
   return ordenar(it);
+}
+function tema(){
+  const o=S.obj;
+  if(o.includes('ansiedade'))return 'ansiedade';
+  if(o.includes('sono'))return 'relaxar';
+  if(o.includes('foco'))return 'foco';
+  if(S.periodo==='manha')return 'começar bem o dia';
+  return 'relaxar';
+}
+function dica(m){
+  const ini=S.exp!=='frequente';
+  if(m==='pr'||m==='as')return ini?'siga a ordem do módulo: as primeiras aulas são as mais fáceis':'siga a ordem do módulo e avance para as técnicas mais complexas';
+  if(m==='yn')return S.med==='dificil'?'escolha uma meditação curta, de até 5 minutos':`escolha pela temática, por exemplo: ${tema()}`;
+  return 'escolha pelo tempo que você tem disponível';
 }
 function linha(x){
   const qtd=x.txt||({pr:'1 aula de respiração',as:'1 aula de postura',yn:'1 aula de meditação e relaxamento',cc:'1 aula completa curta',cl:'1 aula completa longa'})[x.m];
-  return `<li><span class="chk"></span><b>${esc(M[x.m])}</b>: ${esc(qtd)} (${x.min} min)</li>`;
+  return `<li><span class="chk"></span><b>${esc(M[x.m])}</b>: ${esc(qtd)} (${x.min} min)<br><small style="color:var(--muted)">${esc(dica(x.m))}</small></li>`;
 }
 function semanaHtml(t,i,titulo){
   let tot=0,dias=0;
@@ -262,7 +283,9 @@ function plano(){
   <div class="actions noprint"><button type="button" class="btn" id="pdf">Baixar meu planner em PDF</button></div></div>
   <div class="how"><h3>Como usar o seu plano</h3><ul>
   ${inicio}
-  <li>Dentro de cada módulo, escolha a aula <b>pela ordem</b> da lista ou <b>pelo tema</b> que estiver no título e mais te chamar.</li>
+  <li><b>Pranayama e Asanas:</b> as aulas estão em ordem de dificuldade. As primeiras são as mais fáceis e a técnica vai ficando mais complexa a cada aula. Siga a ordem e avance no seu ritmo.</li>
+  <li><b>Yoga Nidra:</b> aqui as aulas são organizadas por temática (ansiedade, relaxar, começar bem o dia, foco) e por tempo. ${S.med==='dificil'?'Como meditar ainda é um desafio para você, comece pelas meditações de até 5 minutos.':'Escolha pela temática que fizer mais sentido no dia.'}</li>
+  <li><b>Aulas completas:</b> por enquanto, escolha pelo tempo que você tem disponível.</li>
   <li>A maioria das aulas dos módulos de respiração, postura e meditação tem menos de 10 minutos: perfeitas para os dias corridos.</li>
   <li>Marque o quadradinho de cada aula que você fizer. A constância vale mais do que a duração.</li>
   <li>Se algum dia da sua rotina mudar, volte aqui, refaça o formulário e baixe o plano novo.</li>
