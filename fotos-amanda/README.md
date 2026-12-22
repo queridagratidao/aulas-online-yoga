@@ -30,3 +30,4 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | academia-espelho-conjunto-rosa-1.jpg | Selfie no espelho da academia, conjunto rosa | Posts sobre disciplina (Tapas), yoga e musculação juntos (evitar em post impulsionado) |
 | academia-espelho-conjunto-rosa-2.jpg | Mesma cena, mão na cintura | Idem |
 | cachorro-sentado-olhando-tapetinho.jpg | Cachorro dela sentado olhando para o tapetinho rosa | Memes de cachorro (bichinho real dela), "meu cachorro me esperando praticar" |
+| 2026-meditando-tapete-blusa-preta-short-colorido.jpg | Sentada no tapete em postura fácil, mãos em mudra, sorrindo (sala das gravações) | Capas de Acessível Yoga, "10 minutos por dia", aulas |
