@@ -247,7 +247,7 @@ function plano(){
   <li>Perdeu um dia? Está tudo certo, faça no outro.</li>
   </ul></div>
   ${blocos}
-  <div class="actions noprint"><button type="button" class="btn pri" id="pdf2">Baixar meu planner em PDF</button><a class="btn sec lnk" href="${limpo()}" download>Baixar o planner limpo</a><button type="button" class="btn sec" id="refazer">Refazer as respostas</button></div>
+  <div class="actions noprint"><button type="button" class="btn pri" id="pdf2">Baixar meu planner em PDF</button><a class="btn sec lnk" href="${limpo()}" download>Baixar o planner para preencher à mão ou no computador</a><button type="button" class="btn sec" id="refazer">Refazer as respostas</button></div>
   </div>`;
 }
 function limpo(){return new URL(`Planner-Acessivel-Yoga-${S.dur}-meses.pdf`,PASTA).href}
