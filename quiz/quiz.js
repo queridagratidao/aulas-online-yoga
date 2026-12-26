@@ -211,9 +211,18 @@ function tema(){
   return t.join(', ');
 }
 const NOME_DIA={pr:'Pranayama',as:'Asanas',yn:'Meditação',cc:'Completa curta',cl:'Completa longa'};
+// "aula de 5 min"; acima de 10 minutos pode ser mais de uma aula
+function atividade(x){
+  const nome=NOME_DIA[x.m];
+  if(x.m==='cc'||x.m==='cl')return `Aula ${nome.toLowerCase()} de ${x.min} min`;
+  return x.min>10?`${nome}: ${x.min} min de aulas`:`${nome}: aula de ${x.min} min`;
+}
+// no PDF, uma atividade por linha (com três, as duas primeiras dividem a linha)
 function textoDia(p){
   if(!p)return 'Descanso';
-  return p.map(x=>`${NOME_DIA[x.m]} ${x.min}`).join(' + ')+' min';
+  const a=p.map(atividade);
+  if(a.length===3)return `${a[0]}  +  ${a[1]}\n+ ${a[2]}`;
+  return a.join('\n+ ');
 }
 function semanaHtml(w){
   const i=tipoDaSemana(w),t=S.tipos[i];
@@ -221,7 +230,7 @@ function semanaHtml(w){
   const total=dias.reduce((a,p)=>a+(p?p.reduce((b,x)=>b+x.min,0):0),0);
   const rows=DIAS.map((d,j)=>{
     const p=dias[j];
-    const itens=p?p.map(x=>`<span class="tag ${x.m}">${NOME_DIA[x.m]} · ${x.min} min</span>`).join(''):'<span class="off">Descanso</span>';
+    const itens=p?p.map(x=>`<span class="tag ${x.m}">${atividade(x)}</span>`).join(''):'<span class="off">Descanso</span>';
     return `<div class="dayp"><div class="dn">${d}</div><div class="tags">${itens}</div></div>`;
   }).join('');
   const letraSemana=S.rotina==='varia'?` · rotina ${letra(i)}`:'';
@@ -280,7 +289,7 @@ function campos(){
 async function gerarPdf(){
   const {PDFDocument}=window.PDFLib;
   const nomeArq=`Planner-IA-Acessivel-Yoga-${S.dur}-meses.pdf`;
-  const r=await fetch(new URL(nomeArq+'?v=3',PASTA));
+  const r=await fetch(new URL(nomeArq+'?v=4',PASTA));
   if(!r.ok)throw new Error(nomeArq+' '+r.status);
   const doc=await PDFDocument.load(await r.arrayBuffer());
   const form=doc.getForm();
@@ -288,7 +297,8 @@ async function gerarPdf(){
   texto.nome=S.nome.replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'').trim().slice(0,40);
   for(const [k,v] of Object.entries(texto)){
     const f=form.getTextField(k);
-    f.setFontSize(k==='nome'?12:k.includes('d')&&v.length>38?6.5:7.5);
+    if(v.includes('\n'))f.enableMultiline();
+    f.setFontSize(k==='nome'?12:v.includes('\n')?(v.split('\n')[0].length>55?5.8:6.6):7.5);
     f.setText(v);
   }
   marcar.forEach(k=>form.getCheckBox(k).check());
