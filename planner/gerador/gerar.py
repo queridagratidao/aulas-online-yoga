@@ -65,7 +65,8 @@ def title(p, big, small, color=PURPLE):
 
 
 # ---------- paginas ----------
-COMPRA = {6: 'https://pay.hotmart.com/U104666125L?off=ery1synj&checkoutMode=10',
+COMPRA = {3: 'https://pay.hotmart.com/J75377831O?off=akd9l4xh&checkoutMode=10',
+          6: 'https://pay.hotmart.com/U104666125L?off=ery1synj&checkoutMode=10&bid=1798255520186',
           12: 'https://pay.hotmart.com/J104666129D?off=qukbjx40&checkoutMode=10'}
 
 
@@ -411,10 +412,11 @@ def parabens(meses):
         p.text(34, 218, 142, 'Parabéns por continuar!', 12, OLIVA, align='center', weight=700)
     else:
         p.text(30, 158, 150, 'Quer continuar?', 22, PURPLE, True, 'center')
-        p.text(34, 173, 142, 'Faça o seu upgrade para continuar praticando e recebendo um presente a cada mês concluído.', 10.5, align='center')
+        p.text(34, 173, 142, 'Renove ou faça o seu upgrade para continuar praticando e evoluindo.', 10.5, align='center')
         if meses == 3:
-            botao(p, 40, 194, 130, 'Acessível Yoga 6 meses · R$ 47', COMPRA[6])
-            botao(p, 40, 212, 130, 'Acessível Yoga 1 ano · R$ 97', COMPRA[12], PINK)
+            botao(p, 40, 191, 130, 'Acessível Yoga 3 meses · R$ 17', COMPRA[3], OLIVA)
+            botao(p, 40, 208, 130, 'Acessível Yoga 6 meses · R$ 47', COMPRA[6])
+            botao(p, 40, 225, 130, 'Acessível Yoga 1 ano · R$ 97', COMPRA[12], PINK)
         else:
             botao(p, 40, 200, 130, 'Acessível Yoga 1 ano · R$ 97', COMPRA[12])
     p.text(30, 254, 150, 'Com carinho,<br>Amanda.', 22, PINK, True, 'center')
