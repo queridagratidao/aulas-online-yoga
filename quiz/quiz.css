@@ -90,3 +90,5 @@ h1,h2,h3{font-family:'Dancing Script',cursive;font-weight:700}
 .off{color:var(--muted);font-style:italic}
 .lnk{text-align:center}
 @media(max-width:480px){.dayp{grid-template-columns:52px minmax(0,1fr);gap:8px}.dayp .dn{font-size:13px}}
+.hero .actions{justify-content:center}
+.previa{color:var(--marrom);font-size:32px;text-align:center}

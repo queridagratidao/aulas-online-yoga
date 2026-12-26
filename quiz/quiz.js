@@ -240,7 +240,7 @@ function plano(){
   const nome=S.nome?`, ${esc(S.nome)}`:'';
   const inicio=S.exp==='nunca'||S.exp==='pouco'?`<li>Antes da primeira prática, assista ao módulo <b>${M.comece}</b> e a pelo menos uma aula do módulo <b>${M.teoria}</b>.</li>`:'';
   return `<div id="plano">
-  <div class="hero ph"><h1>Aqui está o seu plano${nome}! 🤍</h1><p>Este é o seu primeiro mês. O seu Planner IA de ${DUR[S.dur]} já sai preenchido com todas as semanas.</p>
+  <div class="hero ph"><h1>Aqui está o seu plano${nome}! 🤍</h1><p>O seu Planner IA de ${DUR[S.dur]} já está preenchido. Baixe o PDF para ver todas as semanas.</p>
   <div class="actions noprint"><button type="button" class="btn" id="pdf">Baixar meu Planner IA em PDF</button></div></div>
   <div class="how"><h3>Como usar o seu plano</h3><ul>
   ${inicio}
@@ -251,6 +251,7 @@ function plano(){
   <li><b>Anote no planner</b> o módulo e o número da aula. Ex.: Asanas, aula 5.</li>
   <li><b>Ouça o seu corpo</b> e troque os dias se precisar. Perdeu um dia? Está tudo certo, faça no outro.</li>
   </ul></div>
+  <h2 class="previa">Uma prévia do seu 1º mês</h2>
   ${[0,1,2,3].map(semanaHtml).join('')}
   <div class="actions noprint"><button type="button" class="btn pri" id="pdf2">Baixar meu Planner IA em PDF</button><a class="btn sec lnk" href="${limpo()}" download>Baixar o planner para preencher à mão ou no computador</a><button type="button" class="btn sec" id="refazer">Refazer as respostas</button></div>
   </div>`;
