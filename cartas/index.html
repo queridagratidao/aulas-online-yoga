@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yoga de Bolso · a sua carta</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#FAF8F4;color:#2c2c2c;font-family:Quicksand,system-ui,sans-serif;font-weight:500;text-align:center;padding:24px 14px 40px;-webkit-user-select:none;user-select:none}
+h1{font-family:'Dancing Script',cursive;color:#75519c;font-size:clamp(38px,10vw,56px);margin:6px 0 4px}
+.sub{margin:0 auto 24px;max-width:380px;color:#6f6178;line-height:1.5}
+.logo{width:56px;height:56px}
+#mesa{display:flex;justify-content:center;gap:10px;max-width:460px;margin:0 auto}
+.carta{flex:1;aspect-ratio:2/3.2;border:0;background:none;padding:0;perspective:900px;cursor:pointer;transition:transform .45s ease,opacity .4s}
+.dentro{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.verso{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#B794D4;border:5px solid #fff;box-shadow:0 8px 20px #75519c33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.verso::before{content:'';position:absolute;inset:7px;border:1.5px solid #ffffffaa;border-radius:10px}
+.verso img{width:62%;filter:brightness(0) invert(1)}
+.verso b{font-family:'Dancing Script',cursive;font-size:30px}
+.mesa-embaralha .carta:nth-child(1){transform:translateX(105%) rotate(8deg)}
+.mesa-embaralha .carta:nth-child(2){transform:translateY(-18px) rotate(-6deg)}
+.mesa-embaralha .carta:nth-child(3){transform:translateX(-105%) rotate(-9deg)}
+.carta:hover{transform:translateY(-6px)}
+.carta.sai{opacity:0;transform:scale(.8);pointer-events:none}
+.carta.virou .dentro{transform:rotateY(180deg)}
+#frente{display:none;max-width:400px;margin:0 auto;border-radius:24px;padding:30px 22px;border:6px solid #fff;box-shadow:0 12px 30px #75519c33;animation:vira .7s ease}
+@keyframes vira{from{transform:rotateY(90deg);opacity:0}to{transform:rotateY(0);opacity:1}}
+#frente .tema{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#75519c}
+#frente .afirma{font-family:'Dancing Script',cursive;color:#75519c;font-size:36px;line-height:1.2;margin:16px 0}
+#frente p{line-height:1.6;margin:8px 0}
+.mais{background:#fff;border-radius:14px;padding:12px;margin-top:18px;font-size:14px}
+.btn{font-family:inherit;font-weight:700;font-size:16px;border:0;border-radius:99px;padding:14px 30px;margin-top:26px;background:#75519c;color:#fff;cursor:pointer}
+footer{margin-top:30px;font-size:12px;color:#6f6178}
+</style>
+</head>
+<body>
+<img class="logo" src="../planner/gerador/logo/simbolo_lilas.svg" alt="">
+<h1>Yoga de Bolso</h1>
+<p class="sub" id="chamada">Respire fundo, pense no seu dia e escolha uma carta.</p>
+<div id="mesa"></div>
+<div id="frente" aria-live="polite"></div>
+<button class="btn" id="denovo" type="button">Embaralhar</button>
+<footer>Querida Gratidão Yoga · @queridagratidaoyoga<br>Versão de teste</footer>
+<script>
+const CARTAS=[
+['Respiração','Antes de responder, eu respiro.','Em que situação de hoje uma pausa mudaria a sua reação?','Faça uma aula do módulo de Pranayama.'],
+['Postura','Eu me conheço pelo movimento.','O que o seu corpo está tentando dizer agora?','Escolha uma aula do módulo de Asanas e observe sem se cobrar.'],
+['Meditação','Eu observo sem precisar reagir.','Qual pensamento tem se repetido nesta semana?','Faça uma meditação guiada de atenção plena.'],
+['Sono','Eu me permito descansar.','O que você pode desligar uma hora antes de dormir?','Experimente uma aula de Yoga Nidra.'],
+['Chakra raiz','Eu estou segura no meu próprio chão.','O que hoje faz você se sentir firme?','Leia sobre o primeiro chakra, Muladhara.'],
+['Gratidão','Eu reconheço o que já tenho.','O que hoje você só valorizaria se perdesse?','Escreva três agradecimentos antes de dormir.'],
+['Hábitos','Toda dor merece ser ouvida.','Que hábito pode estar alimentando um incômodo antigo?','Observe o seu sono, a sua alimentação e a sua postura no trabalho.'],
+['Não violência','Eu falo comigo com gentileza.','Você diria a uma amiga o que diz a si mesma?','Estude Ahimsa, o primeiro dos yamas.'],
+['Contentamento','Eu encontro paz no que é possível hoje.','O que já está bom e você ainda não percebeu?','Estude Santosha, um dos niyamas.'],
+['Impermanência','Tudo passa, e eu passo junto, aprendendo.','O que você está tentando segurar e já mudou?','Sente por cinco minutos e observe a respiração indo e vindo.'],
+['Presença','Este momento não se repete.','Onde estava a sua atenção na última conversa?','Faça uma tarefa de hoje sem telas e sem pressa.'],
+['Intuição','Eu escuto a minha voz interior.','O que você já sabe e está adiando admitir?','Anote o primeiro pensamento ao acordar, por uma semana.']
+];
+const CORES=['#fbe6ed','#eee4f6','#e3f7ec','#f8efd9'];
+const mesa=document.getElementById('mesa'),frente=document.getElementById('frente'),botao=document.getElementById('denovo'),chamada=document.getElementById('chamada');
+let ultima=-1;
+function sorteia(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function nova(){
+  frente.style.display='none';frente.innerHTML='';mesa.style.display='flex';
+  chamada.textContent='Respire fundo, pense no seu dia e escolha uma carta.';botao.textContent='Embaralhar';
+  mesa.innerHTML=[1,2,3].map(n=>`<button class="carta" type="button" aria-label="Carta ${n}"><span class="dentro"><span class="verso"><img src="../planner/gerador/logo/simbolo_lilas.svg" alt=""><b>${n}</b></span></span></button>`).join('');
+  mesa.classList.add('mesa-embaralha');setTimeout(()=>mesa.classList.remove('mesa-embaralha'),450);
+  [...mesa.children].forEach(c=>c.onclick=()=>escolhe(c));
+}
+function escolhe(c){
+  [...mesa.children].forEach(o=>{o.onclick=null;if(o!==c)o.classList.add('sai')});
+  let i;do{i=sorteia(CARTAS.length)}while(i===ultima);ultima=i;
+  const [tema,afirma,pergunta,mais]=CARTAS[i];
+  setTimeout(()=>{
+    mesa.style.display='none';frente.style.display='block';frente.style.background=CORES[i%4];
+    frente.innerHTML=`<div class="tema">${tema}</div><div class="afirma">${afirma}</div><p><b>Para refletir</b><br>${pergunta}</p><div class="mais"><b>Para aprofundar</b><br>${mais}</div>`;
+    chamada.textContent='A sua carta de hoje';botao.textContent='Tirar outra carta';
+  },500);
+}
+botao.onclick=nova;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+nova();
+</script>
+</body>
+</html>
