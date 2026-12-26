@@ -71,7 +71,7 @@ function render(){
     ${opt('exp','frequente','Pratico com frequência','Já tenho o hábito')}
     </div>${navHtml(!!S.exp)}</div>`;
   }else if(k==='obj'){
-    h=`<div class="card"><h2>O que você mais quer melhorar?</h2><p class="sub">Escolha até 2.</p><div class="opts">
+    h=`<div class="card"><h2>O que você mais quer melhorar?</h2><p class="sub">Marque quantas quiser. O plano vai cuidando um pouquinho de cada uma ao longo das semanas.</p><div class="opts">
     ${opt('obj','ansiedade','Reduzir a ansiedade e o estresse','',1)}
     ${opt('obj','sono','Dormir melhor','',1)}
     ${opt('obj','corpo','Ganhar flexibilidade e força','',1)}
@@ -127,7 +127,7 @@ function bind(){
   if(b)b.onclick=()=>go(-1);
   document.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{
     const k=el.dataset.k;let v=el.dataset.v;if(k==='ntipos'||k==='dur')v=+v;
-    if(el.dataset.m==='1'){const a=S[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=2)a.shift();a.push(v)}}
+    if(el.dataset.m==='1'){const a=S[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)}
     else S[k]=v;
     render();
   });
@@ -139,159 +139,158 @@ function bind(){
 }
 
 // ---------- motor do plano ----------
-function foco(){ // módulo extra de acordo com o objetivo
-  const o=S.obj;
-  if(o.includes('sono')||o.includes('relacoes'))return 'yn';
-  if(o.includes('ansiedade'))return 'pr';
-  if(o.includes('corpo')||o.includes('dores'))return 'as';
-  return 'pr';
+const OBJ={
+  ansiedade:{tipo:'mente',curto:'Menos ansiedade',sentir:'Quero sentir mais calma e menos ansiedade.',aprender:'Quero aprender a acalmar a mente com a respiração.'},
+  sono:{tipo:'mente',curto:'Dormir melhor',sentir:'Quero ter um sono tranquilo, que descansa de verdade.',aprender:'Quero criar o meu momento de relaxar antes de dormir.'},
+  corpo:{tipo:'corpo',curto:'Flexibilidade e força',sentir:'Quero sentir o meu corpo mais flexível e forte.',aprender:'Quero evoluir nas posturas, no meu ritmo.'},
+  dores:{tipo:'corpo',curto:'Aliviar dores',sentir:'Quero sentir alívio das dores e das tensões.',aprender:'Quero aprender posturas que soltam o meu corpo.'},
+  foco:{tipo:'mente',curto:'Mais foco',sentir:'Quero ter mais foco e me conhecer melhor.',aprender:'Quero meditar com constância e presença.'},
+  relacoes:{tipo:'mente',curto:'Boas relações',sentir:'Quero ter mais paciência comigo e com os outros.',aprender:'Quero me posicionar e ouvir com mais calma.'}
+};
+// objetivos em destaque na semana: dois por vez, passando por todos
+function focos(semana){
+  const o=Object.keys(OBJ).filter(k=>S.obj.includes(k));
+  if(o.length<=2)return o;
+  return [o[(semana*2)%o.length],o[(semana*2+1)%o.length]];
 }
-function ordenar(itens){ // manhã começa com respiração/postura; noite termina com yoga nidra
-  const pesoNoite={pr:1,as:2,cc:2,cl:2,yn:3};
-  const pesoManha={pr:1,as:2,cc:2,cl:2,yn:3};
-  const p=S.periodo==='manha'?pesoManha:pesoNoite;
-  return itens.slice().sort((a,b)=>(p[a.m]||2)-(p[b.m]||2));
+// ordem das combinações nos dias sem aula completa (P respiração, A postura, N meditação)
+const CICLO={
+  mente:['PN','AN','PN','PA','AN','PN'],
+  corpo:['AN','PA','AN','PN','AN','PA'],
+  misto:['PN','AN','PA','AN','PN','AN']
+};
+function enfase(semana){
+  const t=[...new Set(focos(semana).map(k=>OBJ[k].tipo))];
+  return t.length===1?t[0]:'misto';
 }
-function perfil(){ // dores/corpo: só postura; ansiedade/sono: respiração + meditação; senão: as três
-  const o=S.obj;
-  if(o.includes('relacoes')&&(o.includes('corpo')||o.includes('dores')))return 'misto';
-  if(o.includes('dores')||(o.includes('corpo')&&!o.includes('ansiedade')&&!o.includes('sono')&&!o.includes('relacoes')))return 'corpo';
-  if(o.includes('ansiedade')||o.includes('sono')||o.includes('relacoes'))return 'mente';
-  return 'misto';
-}
-function separadas(min){
-  const pf=perfil();
-  if(pf==='corpo'){
-    const n=min<=15?'duas ou três aulas curtas de postura':min<=25?'três ou quatro aulas curtas de postura':'aulas de postura em sequência, seguindo a ordem do módulo';
-    return [{m:'as',min,txt:n}];
-  }
-  if(pf==='mente'){
-    const yn=Math.round(min*0.6/5)*5||5, pr=min-yn;
-    return [{m:'pr',min:pr,txt:pr>5?'uma ou duas aulas de respiração':'1 aula de respiração'},{m:'yn',min:yn,txt:yn>5?'uma ou duas aulas de meditação e relaxamento':'1 aula de meditação e relaxamento'}];
-  }
-  if(min<=15)return [{m:'pr',min:5},{m:'as',min:5},{m:'yn',min:5}];
-  if(min<=25)return [{m:'pr',min:5},{m:'as',min:10,txt:'duas aulas curtas de postura'},{m:'yn',min:min-15}];
-  if(min<=30)return [{m:'pr',min:5},{m:'as',min:15,txt:'duas ou três aulas de postura'},{m:'yn',min:10,txt:'uma ou duas aulas de meditação e relaxamento'}];
-  return [{m:'pr',min:10,txt:'uma ou duas aulas de respiração'},{m:'as',min:20,txt:'aulas de postura em sequência'},{m:'yn',min:15,txt:'uma ou duas aulas de meditação e relaxamento'}];
-}
-function diaPlano(min,completa,semana){
-  if(!min)return null;
-  if(completa){ // uma aula completa por semana, alternando longa e curta
-    if(min>=20&&semana%2)return [{m:'cl',min:Math.min(min,45),txt:'uma aula completa longa (a da semana)'}];
-    return [{m:'cc',min:10,txt:'uma aula completa curta (a da semana)'}];
-  }
-  let it;
+function mistura(min,combo,tipo){
+  const dif=S.med==='dificil';
+  const med=v=>dif?5:v;
   if(min<=5){
-    const m=perfil()==='corpo'?'as':(S.periodo==='noite'||foco()==='yn')?'yn':'pr';
-    it=[{m,min:5}];
-  }else it=separadas(min);
-  if(S.med==='dificil')it=it.map(x=>x.m==='yn'&&x.min>5?{m:'yn',min:5,txt:'1 meditação curta'}:x);
-  return ordenar(it);
+    const m=combo.includes('N')?'yn':combo.includes('P')?'pr':'as';
+    return [{m,min:5}];
+  }
+  if(min>=30){ // tem tempo: as três
+    const pr=min>=45?10:5,yn=med(tipo==='mente'?Math.round(min*.4/5)*5:10);
+    return [{m:'pr',min:pr},{m:'as',min:min-pr-yn},{m:'yn',min:yn}];
+  }
+  const yn=med(min>=25?10:tipo==='corpo'?5:10);
+  if(combo==='PN'){const pr=Math.min(10,min-yn);return [{m:'pr',min:pr},{m:'yn',min:dif?yn:min-pr}];}
+  if(combo==='AN')return [{m:'as',min:min-yn},{m:'yn',min:yn}];
+  return [{m:'pr',min:5},{m:'as',min:min-5}];
 }
 // dia da aula completa: o de mais tempo livre
 function diaCompleta(t){
   const mins=t.dias.map(v=>PRATICA[v]),max=Math.max(...mins);
   return max>=10?mins.indexOf(max):-1;
 }
+// os 7 dias de uma semana (semana = 0, 1, 2... contando desde o começo)
+function semanaPlano(t,semana){
+  const dc=diaCompleta(t),tipo=enfase(semana),ciclo=CICLO[tipo];
+  let n=semana;
+  return t.dias.map((v,i)=>{
+    const min=PRATICA[v];
+    if(!min)return null;
+    if(i===dc){
+      if(min>=20&&semana%2===0)return [{m:'cl',min:Math.min(min,45)}];
+      return [{m:'cc',min:10}];
+    }
+    return mistura(min,ciclo[n++%ciclo.length],tipo);
+  });
+}
+function tipoDaSemana(w){ // w = 0 a 3
+  return S.rotina==='varia'?'ABC'.indexOf(S.semanas[w+1]):0;
+}
 function tema(){
-  const o=S.obj;
-  if(o.includes('relacoes'))return 'paciência, impermanência ou como lidar com desafios';
-  if(o.includes('ansiedade'))return 'ansiedade';
-  if(o.includes('sono'))return 'relaxar';
-  if(o.includes('foco'))return 'foco';
-  if(S.periodo==='manha')return 'começar bem o dia';
-  return 'relaxar';
+  const o=S.obj,t=[];
+  if(o.includes('ansiedade'))t.push('ansiedade');
+  if(o.includes('sono'))t.push('relaxar');
+  if(o.includes('foco'))t.push('foco');
+  if(o.includes('relacoes'))t.push('paciência, impermanência e desafios');
+  if(!t.length)t.push(S.periodo==='manha'?'começar bem o dia':'relaxar');
+  return t.join(', ');
 }
-function dica(m){
-  const ini=S.exp!=='frequente';
-  if(m==='pr'||m==='as')if(m==='pr')return 'escolha uma aula e repita o mês todo, para aprender bem a técnica';
-    return ini?'siga a ordem do módulo: as primeiras aulas são as mais fáceis':'siga a ordem do módulo e avance para as posturas mais complexas';
-  if(m==='yn')return S.med==='dificil'?'escolha uma meditação curta, de até 5 minutos':`escolha pela temática, por exemplo: ${tema()}`;
-  return 'numa semana a longa, na outra a curta';
+const NOME_DIA={pr:'Pranayama',as:'Asanas',yn:'Meditação',cc:'Completa curta',cl:'Completa longa'};
+function textoDia(p){
+  if(!p)return 'Descanso';
+  return p.map(x=>`${NOME_DIA[x.m]} ${x.min}`).join(' + ')+' min';
 }
-function linha(x){
-  const qtd=x.txt||({pr:'1 aula de respiração',as:'1 aula de postura',yn:'1 aula de meditação e relaxamento',cc:'1 aula completa curta',cl:'1 aula completa longa'})[x.m];
-  return `<li><span class="chk"></span><b>${esc(M[x.m])}</b>: ${esc(qtd)} (${x.min} min)<br><small style="color:var(--muted)">${esc(dica(x.m))}${x.nota?'. '+esc(x.nota):''}</small></li>`;
-}
-function semanaHtml(t,i,titulo){
-  let tot=0,dias=0;const dc=diaCompleta(t);
+function semanaHtml(w){
+  const i=tipoDaSemana(w),t=S.tipos[i];
+  const dias=semanaPlano(t,w);
+  const total=dias.reduce((a,p)=>a+(p?p.reduce((b,x)=>b+x.min,0):0),0);
   const rows=DIAS.map((d,j)=>{
-    const livre=t.dias[j],min=PRATICA[livre],p=diaPlano(min,j===dc,1);
-    if(!p)return `<div class="dayp"><div class="dn">${d}<span>descanso</span></div><div class="off">Dia livre. Se sentir vontade, faça 1 aula de 5 minutos de ${esc(M.yn)}.</div></div>`;
-    const soma=p.reduce((a,x)=>a+x.min,0);tot+=soma;dias++;
-    return `<div class="dayp"><div class="dn">${d}<span>até ${soma} min de prática</span></div><ul>${p.map(linha).join('')}</ul></div>`;
+    const p=dias[j];
+    const itens=p?p.map(x=>`<span class="tag ${x.m}">${NOME_DIA[x.m]} · ${x.min} min</span>`).join(''):'<span class="off">Descanso</span>';
+    return `<div class="dayp"><div class="dn">${d}</div><div class="tags">${itens}</div></div>`;
   }).join('');
-  return `<div class="wkblock"><h3>${titulo}</h3><div class="meta">${dias} dias de prática · cerca de ${tot} minutos na semana</div>${rows}</div>`;
+  const letraSemana=S.rotina==='varia'?` · rotina ${letra(i)}`:'';
+  return `<div class="wkblock c${w}"><h3>${w+1}ª semana${letraSemana}</h3><div class="meta">Em destaque: ${focos(w).map(k=>OBJ[k].curto.toLowerCase()).join(' e ')} · cerca de ${total} minutos</div>${rows}</div>`;
 }
 function plano(){
   const nome=S.nome?`, ${esc(S.nome)}`:'';
-  let blocos='';
-  if(S.rotina==='varia'){
-    const mapa=[1,2,3,4].map(w=>`${w}ª semana: <b>Semana ${S.semanas[w]}</b>`).join(' · ');
-    blocos=`<div class="month"><b>O seu mês:</b><br>${mapa}</div>`+S.tipos.slice(0,S.ntipos).map((t,i)=>semanaHtml(t,i,`Semana ${letra(i)}`)).join('');
-  }else blocos=semanaHtml(S.tipos[0],0,'A sua semana de prática');
   const inicio=S.exp==='nunca'||S.exp==='pouco'?`<li>Antes da primeira prática, assista ao módulo <b>${M.comece}</b> e a pelo menos uma aula do módulo <b>${M.teoria}</b>.</li>`:'';
-  const relacoes=S.obj.includes('relacoes')?'<li><b>Relacionamentos e desafios:</b> escolha meditações sobre paciência, impermanência e como lidar com desafios.</li>':'';
   return `<div id="plano">
-  <div class="hero ph"><h1>Aqui está o seu plano${nome}! 🤍</h1><p>Este é o planejamento${S.rotina==='varia'?' do seu mês':' da sua semana'}. O seu planner de ${DUR[S.dur]} já sai preenchido com ele, e ainda deixa uma folga para o resto do seu dia.</p>
-  <div class="actions noprint"><button type="button" class="btn" id="pdf">Baixar meu planner em PDF</button></div></div>
+  <div class="hero ph"><h1>Aqui está o seu plano${nome}! 🤍</h1><p>Este é o seu primeiro mês. O seu Planner IA de ${DUR[S.dur]} já sai preenchido com todas as semanas.</p>
+  <div class="actions noprint"><button type="button" class="btn" id="pdf">Baixar meu Planner IA em PDF</button></div></div>
   <div class="how"><h3>Como usar o seu plano</h3><ul>
   ${inicio}
-  <li><b>Pranayama:</b> escolha uma aula e faça a mesma o mês todo.</li>
-  <li><b>Asanas:</b> as aulas estão em ordem de dificuldade. Avance no seu ritmo, variando por semana ou por dia.</li>
-  <li><b>Yoga Nidra:</b> varie a meditação por semana ou por dia, pela temática e pelo tempo. ${S.med==='dificil'?'Como meditar ainda é um desafio para você, comece pelas meditações de até 5 minutos.':''}</li>
-  ${relacoes}
-  <li><b>Aulas completas:</b> uma por semana, curta ou longa, alternando. Nesse dia, ela é a sua prática.</li>
+  <li><b>Pranayama:</b> escolha uma aula e faça a mesma o mês todo. A ordem do módulo vai da mais fácil à mais complexa.</li>
+  <li><b>Meditação (Yoga Nidra):</b> varie por semana ou por dia. Temas para você: ${esc(tema())}.</li>
+  <li><b>Asanas:</b> siga a ordem do módulo, no seu ritmo.</li>
+  <li><b>Aulas completas:</b> uma por semana, curta ou longa. Nesse dia, ela é a sua prática.</li>
   <li><b>Anote no planner</b> o módulo e o número da aula. Ex.: Asanas, aula 5.</li>
-  <li><b>Ouça o seu corpo:</b> com dor ou tensão, prefira posturas. Com ansiedade, priorize respiração e meditação.</li>
-  <li>Perdeu um dia? Está tudo certo, faça no outro.</li>
+  <li><b>Ouça o seu corpo</b> e troque os dias se precisar. Perdeu um dia? Está tudo certo, faça no outro.</li>
   </ul></div>
-  ${blocos}
-  <div class="actions noprint"><button type="button" class="btn pri" id="pdf2">Baixar meu planner em PDF</button><a class="btn sec lnk" href="${limpo()}" download>Baixar o planner para preencher à mão ou no computador</a><button type="button" class="btn sec" id="refazer">Refazer as respostas</button></div>
+  ${[0,1,2,3].map(semanaHtml).join('')}
+  <div class="actions noprint"><button type="button" class="btn pri" id="pdf2">Baixar meu Planner IA em PDF</button><a class="btn sec lnk" href="${limpo()}" download>Baixar o planner para preencher à mão ou no computador</a><button type="button" class="btn sec" id="refazer">Refazer as respostas</button></div>
   </div>`;
 }
 function limpo(){return new URL(`Planner-Acessivel-Yoga-${S.dur}-meses.pdf`,PASTA).href}
-const CURTO={pr:'Pranayama',as:'Asanas',yn:'Nidra',cc:'Completa curta',cl:'Completa longa'};
-function textoDia(p){
-  if(!p)return 'Descanso';
-  return p.map(x=>`${CURTO[x.m]} ${x.min}`).join(' + ')+' min';
-}
 // valores de cada campo do PDF
 function campos(){
   const texto={},marcar=[];
   const marca=(prefixo,lista,v)=>{const i=lista.indexOf(v);if(i>=0)marcar.push(prefixo+i)};
-  S.obj.forEach(o=>marca('obj',['ansiedade','sono','corpo','dores','foco','relacoes'],o));
+  S.obj.forEach(o=>marca('obj',Object.keys(OBJ),o));
   marca('exp',['nunca','pouco','frequente'],S.exp);
   marca('per',['manha','tarde','noite','varia'],S.periodo);
   marca('med',['dificil','medio','facil'],S.med);
   const tipos=S.rotina==='varia'?S.tipos.slice(0,S.ntipos):[S.tipos[0]];
   const curto={0:'não vou',15:'15 min',30:'30 min',45:'45 min',60:'1 h',90:'mais de 1 h'};
   tipos.forEach((t,j)=>t.dias.forEach((v,i)=>texto[`t${j}_${i}`]=curto[v]));
-  for(let w=1;w<=4;w++){
-    const t=tipos[S.rotina==='varia'?'ABC'.indexOf(S.semanas[w]):0],dc=diaCompleta(t);
-    t.dias.forEach((v,i)=>{
-      const s=textoDia(diaPlano(PRATICA[v],i===dc,w));
-      for(let m=1;m<=S.dur;m++)texto[`m${m}s${w-1}d${i}`]=s;
-    });
+  // intenção do período
+  const escolhidos=Object.keys(OBJ).filter(k=>S.obj.includes(k));
+  escolhidos.forEach((k,l)=>{texto[`int0_${l}`]=OBJ[k].sentir;texto[`int1_${l}`]=OBJ[k].aprender});
+  const n=tipos[0].dias.filter(v=>v).length;
+  const quando={manha:' de manhã',tarde:' à tarde',noite:' à noite',varia:''}[S.periodo];
+  [`Vou praticar ${n} ${n===1?'dia':'dias'} por semana${quando}.`,'Com uma aula completa por semana e práticas curtas nos outros dias.','Se eu perder um dia, faço no outro, sem culpa.'].forEach((s,l)=>texto[`int2_${l}`]=s);
+  // meses e semanas
+  for(let m=1;m<=S.dur;m++){
+    const doMes=new Set();
+    for(let w=0;w<4;w++){
+      const semana=(m-1)*4+w,f=focos(semana);
+      f.forEach(k=>doMes.add(k));
+      texto[`m${m}s${w}int`]=f.map(k=>OBJ[k].curto).join(' + ');
+      semanaPlano(tipos[tipoDaSemana(w)],semana).forEach((p,i)=>texto[`m${m}s${w}d${i}`]=textoDia(p));
+    }
+    texto[`m${m}int`]='Cuidar de: '+[...doMes].map(k=>OBJ[k].curto.toLowerCase()).join(', ')+'.';
   }
   return {texto,marcar};
 }
 async function gerarPdf(){
-  const {PDFDocument,PDFName}=window.PDFLib;
-  const ler=async nome=>{const r=await fetch(new URL(nome,PASTA));if(!r.ok)throw new Error(nome+' '+r.status);return r.arrayBuffer()};
-  const doc=await PDFDocument.load(await ler(`Planner-Acessivel-Yoga-${S.dur}-meses.pdf`));
-  const capaIA=await PDFDocument.load(await ler(`capa-ia-${S.dur}.pdf`));
+  const {PDFDocument}=window.PDFLib;
+  const nomeArq=`Planner-IA-Acessivel-Yoga-${S.dur}-meses.pdf`;
+  const r=await fetch(new URL(nomeArq+'?v=3',PASTA));
+  if(!r.ok)throw new Error(nomeArq+' '+r.status);
+  const doc=await PDFDocument.load(await r.arrayBuffer());
   const form=doc.getForm();
-  // troca a capa limpa pela capa personalizada
-  form.removeField(form.getTextField('nome'));
-  const [capa]=await doc.copyPages(capaIA,[0]);
-  capa.node.delete(PDFName.of('Annots'));
-  doc.removePage(0);doc.insertPage(0,capa);
-  const nome=S.nome.replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'').slice(0,40);
-  const mm=72/25.4;
-  if(nome)capa.drawText(nome,{x:80*mm,y:capa.getHeight()-259.5*mm,size:13});
   const {texto,marcar}=campos();
-  for(const [k,v] of Object.entries(texto)){const f=form.getTextField(k);f.setFontSize(7.5);f.setText(v)}
+  texto.nome=S.nome.replace(/[^\x20-\x7E\u00A0-\u00FF]/g,'').trim().slice(0,40);
+  for(const [k,v] of Object.entries(texto)){
+    const f=form.getTextField(k);
+    f.setFontSize(k==='nome'?12:k.includes('d')&&v.length>38?6.5:7.5);
+    f.setText(v);
+  }
   marcar.forEach(k=>form.getCheckBox(k).check());
   return doc.save();
 }
@@ -300,14 +299,14 @@ async function baixarPdf(ev){
   botoes.forEach(b=>{b.disabled=true;b.textContent='Preparando o seu planner...'});
   try{
     const url=URL.createObjectURL(new Blob([await gerarPdf()],{type:'application/pdf'}));
-    const a=document.createElement('a');a.href=url;a.download='meu-planner-acessivel-yoga.pdf';
+    const a=document.createElement('a');a.href=url;a.download='meu-planner-ia-acessivel-yoga.pdf';
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }catch(e){
     console.error(e);
     alert('Não foi possível montar o PDF agora. Confira a sua internet e tente de novo.');
   }
-  botoes.forEach(b=>{b.disabled=false;b.textContent='Baixar meu planner em PDF'});
+  botoes.forEach(b=>{b.disabled=false;b.textContent='Baixar meu Planner IA em PDF'});
 }
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pdf2')baixarPdf()});
 render();

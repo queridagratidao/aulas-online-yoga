@@ -11,6 +11,7 @@ DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
 
 class Page:
+    tipo = ''
     def __init__(self, bg=CREAM):
         self.h, self.fields, self.links, self.bg = [], [], [], bg
 
@@ -86,17 +87,22 @@ def title(p, big, small, color=PURPLE):
     logo(p, 'simbolo_lilas', 184, 9, 15)
 
 
-def linhas(p, x, y, w, n, passo=8.4, cor='#dccbe8'):
+def linhas(p, x, y, w, n, passo=8.4, cor='#dccbe8', nome=None):
     for i in range(n):
-        p.write(x, y + i * passo, w, cor)
+        p.write(x, y + i * passo, w, cor, name=f'{nome}_{i}' if nome else None)
 
 
-def capa(meses, badge, nome=''):
+def etiqueta(p, texto, cor=PURPLE):
+    p.box(62, 2.2, 86, 5.6, MENTA, 2.8)
+    p.text(62, 3.2, 86, texto, 7.5, OLIVA, align='center', weight=700)
+
+
+def capa(meses, badge, nome='', ia=False):
     p = Page(LILAS)
     p.box(9, 9, 192, 279, 'none', 8, f'.6mm solid {CREAM}')
     for x, y, s, c in [(20, 22, 7, MENTA), (178, 30, 9, CREAM), (30, 66, 5, CREAM), (170, 76, 6, MENTA), (22, 206, 6, CREAM), (183, 190, 7, MENTA)]:
         p.svg(x, y, s, s, '-10 -10 20 20', f'<path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="{c}"/>')
-    p.text(10, 25, 190, 'Meu Planner', 70, '#fff', True, 'center')
+    p.text(10, 25, 190, 'Meu Planner IA' if ia else 'Meu Planner', 70, '#fff', True, 'center')
     p.text(10, 56, 190, 'de prática e evolução', 17, MENTA, align='center', extra="font-family:'Playfair Display';")
     p.box(42, 74, 126, 142, CREAM, 0, extra='border-radius:63mm 63mm 6mm 6mm;')
     p.box(46, 78, 118, 134, 'none', 0, f'.4mm solid {OURO}', 'border-radius:59mm 59mm 4mm 4mm;')
@@ -224,7 +230,7 @@ def intencao(meses):
         bg, fg = TINTS[i]
         p.box(15, y, 180, 76, bg, 7)
         p.text(22, y + 5, 165, t, 18, fg, True)
-        linhas(p, 22, y + 24, 166, n, 8.8, '#fff')
+        linhas(p, 22, y + 24, 166, n, 8.8, '#fff', f'int{i}')
     p.footer()
     return p
 
@@ -264,6 +270,7 @@ def meta(m):
 
 def mensal(m, plano=None):
     p = Page()
+    p.tipo = 'mensal'
     title(p, 'Planejamento mensal', None)
     p.box(86, 23.5, 38, 8, PURPLE, 4)
     p.text(86, 25, 38, f'{m}º mês', 11, '#fff', align='center', weight=700)
@@ -276,7 +283,7 @@ def mensal(m, plano=None):
         p.heart(x, y + .6, 2.8, TINTS[i % 4][1])
         p.text(x + 4, y, 60, f'<b>{k}:</b><br>' if False else f'<b>{k}:</b> {v}', 8)
     p.text(12, 67, 70, 'A minha intenção para este mês:', 9, PURPLE, weight=700)
-    p.write(70, 71.6, 128, '#cdb6de', 6)
+    p.write(70, 71.6, 128, '#cdb6de', 6, name=f'm{m}int')
     for w in range(4):
         x, y = 10 + (w % 2) * 97, 75 + (w // 2) * 105
         bg, fg = TINTS[w]
@@ -286,7 +293,7 @@ def mensal(m, plano=None):
         p.text(x + 52, y + 4.8, 10, 'de', 7.5, fg); p.write(x + 56, y + 9, 14, fg, 5.5)
         p.text(x + 71, y + 4.8, 8, 'a', 7.5, fg); p.write(x + 74, y + 9, 14, fg, 5.5)
         p.text(x + 4, y + 16, 20, 'Intenção:', 8, fg, weight=700)
-        p.write(x + 20, y + 20, 69, bg, 5.5)
+        p.write(x + 20, y + 20, 69, bg, 5.5, name=f'm{m}s{w}int')
         for i, d in enumerate(DIAS):
             yy = y + 30 + i * 9.3
             p.box(x + 3.5, yy - 5.6, 10, 6, bg, 3)
@@ -425,8 +432,8 @@ def parabens(meses):
     return p
 
 
-def planner(meses, badge, nome='', plano=None):
-    pages = [capa(meses, badge, nome), boas_vindas(meses), guia(), rotina(), intencao(meses), jornada(meses)]
+def planner(meses, badge, nome='', plano=None, ia=False):
+    pages = [capa(meses, badge, nome, ia), boas_vindas(meses), guia(), rotina(), intencao(meses), jornada(meses)]
     for m in range(1, meses + 1):
         pages.append(mensal(m, plano))
         pages += [diario(m, w) for w in range(1, 5)]
@@ -434,6 +441,13 @@ def planner(meses, badge, nome='', plano=None):
         if m in (3, 6, 12):
             pages.append(marco(m))
     pages.append(parabens(meses))
+    if ia:
+        meu = 'Aqui é você que preenche ♡'
+        etiqueta(pages[3], 'Preenchido pela IA com as suas respostas ♡')
+        etiqueta(pages[4], 'A IA começou, você pode completar ♡')
+        for i, p in enumerate(pages[5:-1], 5):
+            tipo = p.tipo
+            etiqueta(p, 'Plano feito pela IA. Marcar é com você ♡' if tipo == 'mensal' else meu)
     return pages
 
 
@@ -475,5 +489,4 @@ def gerar(pages, saida):
 if __name__ == '__main__':
     for meses in (3, 6, 12):
         gerar(planner(meses, 'Planner limpo para você preencher'), f'Planner-Acessivel-Yoga-{meses}-meses.pdf')
-    for meses in (3, 6, 12):
-        gerar([capa(meses, 'Planner preenchido e personalizado pela IA, com a sua rotina')], f'capa-ia-{meses}.pdf')
+        gerar(planner(meses, 'Planner preenchido e personalizado pela IA, com a sua rotina', ia=True), f'Planner-IA-Acessivel-Yoga-{meses}-meses.pdf')
