@@ -33,6 +33,8 @@ h1{font-family:'Dancing Script',cursive;color:#75519c;font-size:clamp(38px,10vw,
 .mais{background:#fff;border-radius:14px;padding:12px;margin-top:18px;font-size:14px}
 .btn{font-family:inherit;font-weight:700;font-size:16px;border:0;border-radius:99px;padding:14px 30px;margin-top:26px;background:#75519c;color:#fff;cursor:pointer}
 footer{margin-top:30px;font-size:12px;color:#6f6178}
+.conhecer{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #eee4f6;color:#75519c;font-weight:700;text-decoration:none;line-height:1.6}
+.yt{display:inline-block;margin-bottom:16px;padding:12px 20px;border:2px solid #B794D4;border-radius:99px;color:#75519c;font-weight:700;font-size:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -42,7 +44,7 @@ footer{margin-top:30px;font-size:12px;color:#6f6178}
 <div id="mesa"></div>
 <div id="frente" aria-live="polite"></div>
 <button class="btn" id="denovo" type="button">Embaralhar</button>
-<footer>Querida Gratidão Yoga · @queridagratidaoyoga<br>Versão de teste</footer>
+<footer><a class="yt" href="https://www.youtube.com/@amandamoraes-j1j" target="_blank" rel="noopener">▶ Meditação toda semana no YouTube</a>Querida Gratidão Yoga · @queridagratidaoyoga<br>Versão de teste</footer>
 <script>
 const CARTAS=[
 ['Respiração','Antes de responder, eu respiro.','Em que situação de hoje uma pausa mudaria a sua reação?','Faça uma aula do módulo de Pranayama.'],
@@ -75,7 +77,7 @@ function escolhe(c){
   const [tema,afirma,pergunta,mais]=CARTAS[i];
   setTimeout(()=>{
     mesa.style.display='none';frente.style.display='block';frente.style.background=CORES[i%4];
-    frente.innerHTML=`<div class="tema">${tema}</div><div class="afirma">${afirma}</div><p><b>Para refletir</b><br>${pergunta}</p><div class="mais"><b>Para aprofundar</b><br>${mais}</div>`;
+    frente.innerHTML=`<div class="tema">${tema}</div><div class="afirma">${afirma}</div><p><b>Para refletir</b><br>${pergunta}</p><div class="mais"><b>Para aprofundar</b><br>${mais}<a class="conhecer" href="https://queridagratidao.github.io/aulas-online-yoga/#acessivel-yoga" target="_blank" rel="noopener">Ainda não é aluno do Acessível Yoga?<br><u>Toque aqui para conhecer</u></a></div>`;
     chamada.textContent='A sua carta de hoje';botao.textContent='Tirar outra carta';
   },500);
 }
