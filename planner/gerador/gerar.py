@@ -449,6 +449,8 @@ def gerar(pages, saida):
     k = 72 / 25.4
     n = 0
     for page, p in zip(pdf, pages):
+        for x, y, w, h, url in p.links:
+            page.insert_link({'kind': fitz.LINK_URI, 'uri': url, 'from': fitz.Rect(x * k, y * k, (x + w) * k, (y + h) * k)})
         for kind, x, y, w, h, value, nome in p.fields:
             n += 1
             wg = fitz.Widget()
