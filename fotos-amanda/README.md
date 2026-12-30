@@ -31,3 +31,5 @@ Fotos reais para capas e posts do Instagram. Use de preferência estas antes de 
 | academia-espelho-conjunto-rosa-2.jpg | Mesma cena, mão na cintura | Idem |
 | cachorro-sentado-olhando-tapetinho.jpg | Cachorro dela sentado olhando para o tapetinho rosa | Memes de cachorro (bichinho real dela), "meu cachorro me esperando praticar" |
 | 2026-meditando-tapete-blusa-preta-short-colorido.jpg | Sentada no tapete em postura fácil, mãos em mudra, sorrindo (sala das gravações) | Capas de Acessível Yoga, "10 minutos por dia", aulas |
+| 2026-12-bar-noite-blusa-ombro-a-ombro-sorrindo.jpg | Bar à noite, blusa preta ombro a ombro, sorrindo (720 px de largura) | Posts de festa, Ano Novo, celebração (usada no Feliz Ano Novo 31/12/2026) |
+| 2026-12-bar-noite-blusa-ombro-a-ombro-serena.jpg | Mesma cena, sorriso leve | Posts de festa, celebração |
